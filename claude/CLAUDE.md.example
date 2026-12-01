@@ -1,0 +1,27 @@
+# Personal instructions (all projects)
+
+Example for `~/.claude/CLAUDE.md`. Adjust the plan and models to your account.
+
+## Model routing
+
+- Main session: Sonnet. Use Opus for one session only on hard problems
+  (`/model`, then **s**, so it isn't saved as the default).
+- Advisor: Opus. Turn it off (`/advisor off`) for short tasks.
+- Plain subagents: Sonnet (`CLAUDE_CODE_SUBAGENT_MODEL=sonnet`). Don't move
+  subagents to Haiku globally; quality drops on complex delegated work.
+- Haiku is only for reading and search:
+  - Code and folder search: delegate to the `Explore` agent (Haiku; Read, Glob,
+    Grep and read-only git).
+  - Jira issues, Confluence and docs: delegate to `jira-docs-reader` (Haiku,
+    read-only).
+- Don't spend Opus on simple work. Keep agent teams off unless clearly needed
+  (they use about 7x the tokens of a normal session).
+
+## Changing Claude Code config
+
+- Before changing `~/.claude/settings.json`: make a timestamped backup, merge
+  into the existing keys (never replace), show the exact diff, and wait for
+  approval.
+- Never touch `~/.claude.json`. Never put secrets in any file.
+- Check Claude Code features (advisor, subagents, model config) against the
+  live docs, not memory.
