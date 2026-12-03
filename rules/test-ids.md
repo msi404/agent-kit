@@ -80,8 +80,9 @@ A test id changes only when the element's purpose changes. It never encodes:
 
 ## 5. Repeated elements use a record key
 
-Suffix with a stable domain id, never the array index. Children are named
-without the key and queried inside their row.
+Suffix with a stable domain id, never the array index. The record key is
+inserted exactly as the backend sends it, so the kebab-case rule does not apply
+to it. Children are named without the key and queried inside their row.
 
 ```tsx
 ✗ orders.map((order, index) => <tr data-testid={`orders-list-row-${index}`} />)

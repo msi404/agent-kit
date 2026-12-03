@@ -180,7 +180,7 @@ rg -n 'dir="(ltr|rtl)"' <files>
 
 ```sh
 rg -n 'data-testid|testId|ByTestId\(' <files>
-rg -n 'querySelector|\.locator\(["'][.#/]' <test files>
+rg -n "querySelector|\.locator\(['\"][.#/]" <test files>
 ```
 
 - A role or label query is used where one works; no CSS, XPath or
