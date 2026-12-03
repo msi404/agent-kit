@@ -270,7 +270,7 @@ operators:
     : LIVE_OPERATORS_BY_TYPE[source.type],
 ```
 
-Test ids are written inline and are not a value set; see
+Test ids are always written inline and are not a value set; see
 [test-ids.md](./test-ids.md).
 
 ## In code review

@@ -132,10 +132,11 @@ takes `data-testid` directly.
 
 ## 7. Literals, uniqueness and use
 
-- Write the id **inline** as a string or template literal. Like a translation
-  key, it is not a [value set](./named-domain-values.md), and no constants file
-  is required. If a project keeps page objects, the page object is the one place
-  its end-to-end tests spell the id.
+- **Always write the id inline**, as a string or template literal on the
+  element. Never move ids into a constants file, object or enum: like a
+  translation key, a test id is not a [value set](./named-domain-values.md).
+  Tests spell the same literal; if a project keeps page objects, its end-to-end
+  tests spell it there.
 - An id is unique among the elements rendered together, apart from the in-row
   children of section 5.
 - Test ids are for tests only. Application code, styles and analytics never
@@ -159,6 +160,7 @@ Flag each of these:
 - a CSS class, XPath or DOM-structure selector in a test
 - an id that is not kebab-case or has no scope
 - an id built from an array index, translated text, styling or state
+- an id moved into a constants file, object or enum
 - a shared component with a hardcoded feature id
 - the same id on two unrelated elements
 - personal or secret data in an id

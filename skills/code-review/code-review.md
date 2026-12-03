@@ -187,6 +187,7 @@ rg -n "querySelector|\.locator\(['\"][.#/]" <test files>
   DOM-structure selectors in tests.
 - `<scope>-<element>[-<qualifier>]` in kebab-case; no index, translated text,
   styling, state or personal data.
+- Ids are written inline, never moved into a constants file, object or enum.
 - Repeated elements are keyed by a stable record id.
 - Shared components take a `testId` prop and never hardcode a feature's id.
 - Application code and styles never select by test id.
