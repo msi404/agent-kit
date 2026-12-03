@@ -270,6 +270,9 @@ operators:
     : LIVE_OPERATORS_BY_TYPE[source.type],
 ```
 
+Test ids are always written inline and are not a value set; see
+[test-ids.md](./test-ids.md).
+
 ## In code review
 
 Flag each of these, and name the other files that repeat the same literal:

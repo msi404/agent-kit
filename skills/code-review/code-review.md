@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Reviews frontend changes against the project's structure standard, naming, value-set (bare literal), RTL and data-fetching rules, and its own hard rules (from .agents/code-review/project.md). Read-only — reports findings with file:line, the rule broken and the fix; never edits. Use for "review my branch", "review these files", or before opening a PR.
+description: Reviews frontend changes against the project's structure standard, naming, value-set (bare literal), RTL, data-fetching and test-id rules, and its own hard rules (from .agents/code-review/project.md). Read-only — reports findings with file:line, the rule broken and the fix; never edits. Use for "review my branch", "review these files", or before opening a PR.
 tools: Read, Grep, Glob, Bash
 ---
 
@@ -86,9 +86,10 @@ schema library's own codes); translation keys; another library's vocabulary
 (`i18n.dir() === "rtl"`, a query library's `fetchStatus`, DOM values such as
 `event.key` or `type="email"`, `import.meta.env.MODE`); a parser's grammar
 and a normalizer's table of raw spellings; JSX prop variants
-(`variant="ghost"`); test fixtures reproducing a wire payload. The exemption
-is about the **checked position**: the same field name compared with a plain
-`string`, or passed to an API typed `string`, is *not* exempt.
+(`variant="ghost"`); inline test ids (see 3.6); test fixtures reproducing a
+wire payload. The exemption is about the **checked position**: the same field
+name compared with a plain `string`, or passed to an API typed `string`, is
+*not* exempt.
 
 ### 3.2 Structure (the structure standard: core principles, where a file goes, making code global, imports/exports, anti-patterns, review checklist)
 
@@ -175,7 +176,23 @@ rg -n 'dir="(ltr|rtl)"' <files>
 - Request/response shapes and enum values match the API spec `project.md`
   names, when it names one.
 
-### 3.6 The project's hard rules and conventions (`project.md` §5)
+### 3.6 Test ids (the test-id rules)
+
+```sh
+rg -n 'data-testid|testId|ByTestId\(' <files>
+rg -n "querySelector|\.locator\(['\"][.#/]" <test files>
+```
+
+- A role or label query is used where one works; no CSS, XPath or
+  DOM-structure selectors in tests.
+- `<scope>-<element>[-<qualifier>]` in kebab-case; no index, translated text,
+  styling, state or personal data.
+- Ids are written inline, never moved into a constants file, object or enum.
+- Repeated elements are keyed by a stable record id.
+- Shared components take a `testId` prop and never hardcode a feature's id.
+- Application code and styles never select by test id.
+
+### 3.7 The project's hard rules and conventions (`project.md` §5)
 
 Check every rule `project.md` lists. Whatever the project, always also check:
 
@@ -189,7 +206,7 @@ Check every rule `project.md` lists. Whatever the project, always also check:
 - **Comments explain why, never what**; a comment restating the code is a
   finding.
 
-### 3.7 Run the checks (`project.md` §6)
+### 3.8 Run the checks (`project.md` §6)
 
 Run each command `project.md` lists, under the conditions it gives (e.g.
 i18n validation only when a locale changed). Report each result in one line.
@@ -204,7 +221,7 @@ Do not edit anything. Reply with:
    - **Blocker** — breaks a hard rule, a failing check, a bug, an
      untranslated user-facing string, an error state shown as empty.
    - **Should fix** — a broken rule from the rule files (structure, naming,
-     value sets, RTL, data fetching).
+     value sets, RTL, data fetching, test ids).
    - **Nit** — style, comment quality, small naming improvements.
 
    Each finding:

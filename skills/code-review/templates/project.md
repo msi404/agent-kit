@@ -22,6 +22,7 @@ baselines bundled with this package and edit them to fit._
 | `.agents/code-review/rules/naming.md` | Naming, **value sets — never bare literals** |
 | `.agents/code-review/rules/rtl.md` | RTL _(remove for an LTR-only app)_ |
 | `.agents/code-review/rules/data-fetching.md` | API → query hooks → page hook |
+| `.agents/code-review/rules/test-ids.md` | Query priority and `data-testid` naming |
 | _`CLAUDE.md` / `CONTRIBUTING.md`_ | _The project's own hard rules_ |
 
 ## 3. Where the code is
