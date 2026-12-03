@@ -11,7 +11,7 @@ contracts, repository paths) stay in each project and are layered on top.
 
 | Path | What it holds |
 | --- | --- |
-| `rules/` | Canonical, deduplicated rules: structure, naming, named domain values, hooks and UI, data fetching, RTL, git workflow |
+| `rules/` | Canonical, deduplicated rules: structure, naming, named domain values, hooks and UI, data fetching, RTL, test ids, git workflow |
 | `skills/code-review/` | A read-only frontend review workflow, plus a template for a per-project profile |
 | `agents/` | Claude Code subagents: `explore` (code and git search) and `jira-docs-reader` (Jira, Confluence, docs), both on Haiku |
 | `claude/` | Example `CLAUDE.md` and `settings.json` for model routing and read-only git permissions |
@@ -27,6 +27,7 @@ contracts, repository paths) stay in each project and are layered on top.
 | `hooks-and-ui.md` | Containers render, hooks orchestrate, query hooks own server state. |
 | `data-fetching.md` | Three layers, query keys, `enabled` guards, mutations (parts 1–7) and pagination and lazy fetching (part 8). |
 | `rtl.md` | Logical utilities, input direction, directional icons, mixed-direction content. |
+| `test-ids.md` | Query priority, `data-testid` format, repeated elements and shared components. |
 | `git-workflow.md` | Branch from an up-to-date base, branch names, commits, pull requests. Adjust the base branch and ticket format. |
 
 ## Use it in a project

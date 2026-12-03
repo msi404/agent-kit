@@ -1046,6 +1046,7 @@ function RouteComponent() {
 | Endpoints        | `endpoints.<feature>.list / detail(id) / …`               | `endpoints.orders.detail(id)`                                           |
 | Permissions      | `PERMS.<feature>.<action>`                                | `PERMS.orders.edit`                                                     |
 | Translation keys | one camelCase root per feature, nested camelCase          | `orders.detail.notFound`                                                |
+| Test ids         | scoped kebab-case ([test-ids.md](./test-ids.md))          | `orders-list-table`                                                     |
 
 ### 12.3 Type suffixes
 
@@ -1131,6 +1132,9 @@ orders/
 Mock the network, not your own modules: the HTTP client, the query cache and
 the loading/error/empty states are part of what an integration test covers.
 Moving a file means moving its test with it.
+
+Tests find elements by role or label first; test ids follow
+[test-ids.md](./test-ids.md).
 
 ---
 
@@ -1233,6 +1237,7 @@ Steps 3, 5 and 6 are mechanical and worth scripting:
 - [ ] Server-state hooks are in `hooks/query/`.
 - [ ] File and symbol names follow section 12.
 - [ ] Tests sit beside the files they cover.
+- [ ] Test ids follow [test-ids.md](./test-ids.md).
 
 ---
 

@@ -113,6 +113,12 @@ comparison, `case`, map key and type uses that object. The full rule, with
 placement, exemptions and examples, lives in
 [named-domain-values.md](./named-domain-values.md).
 
+## Test IDs — Scoped kebab-case
+
+`data-testid` values are `<scope>-<element>[-<qualifier>]` in kebab-case, and a
+role or label query comes first. The full rule lives in
+[test-ids.md](./test-ids.md).
+
 ## Never Use Single-Letter Variables
 
 Always use full, descriptive names — even in short callbacks, map/filter/reduce, and loops. Single-letter names make code harder to read and search.
